@@ -1,6 +1,6 @@
 # RogerNum
 
-**RogerNum** is an open-source browser extension for generating random numbers. It is built with React, TypeScript, and WXT.   
+**RogerNum** is an open-source browser extension for generating random numbers. It is built with React, TypeScript, and WXT.    
 
 ## Features
 
