@@ -1,71 +1,87 @@
-# RogerNum
+# ROGERNUM
 
-**RogerNum** is an open-source browser extension for generating random numbers. It is built with React, TypeScript, and WXT.
+Генератор випадкових чисел у браузері
 
-## Features
+RogerNum — легке браузерне розширення для генерації випадкових цілих чисел у заданому діапазоні. Підтримує генерацію одного або кількох чисел, налаштування зовнішнього вигляду та багатомовний інтерфейс.
 
-- Generate one random integer or multiple numbers in a single request.
-- Choose the minimum and maximum values for the generated range.
-- Save the selected range and other preferences locally in the browser.
-- Choose from 12 interface themes: Light, Dark, Gold, Ocean, Forest, Violet, Graphite, Mint, Sakura, Coffee, Emerald, and Lavender.
-- Use the interface in 12 languages: English, Ukrainian, Spanish, German, Brazilian Portuguese, French, Japanese, Simplified Chinese, Korean, Russian, Arabic, and Italian.
-- Detect a supported language from the browser preferences on first launch, falling back to English. A manually selected language is saved and takes priority.
-- Use the system light/dark appearance until a theme is selected manually.
-- Copy a generated number or the full list of generated numbers.
+[Firefox Add-ons](https://addons.mozilla.org/ru/firefox/addon/rogernum/)
 
-<img width="432" height="516" alt="-2026-11-23-163200-rounded" src="https://github.com/user-attachments/assets/45fccaca-ad27-4e29-a0f3-b97238984675" />
+## Огляд
 
-## Development
+RogerNum має компактне спливне вікно для швидкої генерації чисел та окрему сторінку налаштувань. Розширення працює локально в браузері й не потребує облікового запису або віддаленого серверного середовища.
 
-Requirements: Node.js and npm.
+## Можливості
 
-Install dependencies:
+### Генерація чисел
 
-```bash
-npm install
+- Генерація одного випадкового цілого числа або набору до 100 чисел.
+- Налаштування мінімального та максимального значень. Обидві межі входять до діапазону.
+- Вибір кількості результатів у режимі генерації набору.
+- Копіювання окремого числа або всього списку результатів до буфера обміну.
+- Перевірка введених значень із повідомленням про помилку, якщо діапазон або кількість задані некоректно.
+
+Кожне число в наборі генерується незалежно, тому повторення можливі.
+
+### Персоналізація
+
+- 12 тем оформлення: Light, Dark, Gold, Ocean, Forest, Violet, Graphite, Mint, Sakura, Coffee, Emerald та Lavender.
+- 12 мов інтерфейсу: англійська, українська, іспанська, німецька, французька, бразильська португальська, японська, китайська (спрощена), корейська, російська, арабська та італійська.
+- Автоматичний вибір підтримуваної мови відповідно до налаштувань браузера під час першого запуску. Якщо мова не підтримується, використовується англійська.
+- Підтримка світлої або темної системної теми, доки користувач не вибере тему вручну.
+- Локальне збереження вибраної теми, мови, діапазону чисел, розміру набору та параметрів генератора.
+
+## Попередній перегляд
+
+<img width="432" height="516" alt="Спливне вікно розширення RogerNum" src="https://github.com/user-attachments/assets/45fccaca-ad27-4e29-a0f3-b97238984675" />
+
+## Технологічний стек
+
+| Напрям | Технологія |
+| --- | --- |
+| Інтерфейс | React 19 |
+| Мова програмування | TypeScript |
+| Фреймворк браузерного розширення | WXT |
+| Інтеграція з браузером | WebExtensions API |
+| Керування залежностями | npm |
+| Безперервна інтеграція | GitHub Actions |
+
+## Структура проєкту
+
+```text
+RogerNum/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Перевірка типів і збирання для браузерів
+├── public/                        # Іконки розширення та статичні ресурси
+├── release-prep/                  # Інструменти підготовки релізів
+├── src/
+│   ├── app/
+│   │   ├── providers/             # Мова, тема, налаштування та параметри
+│   │   └── styles/                # Глобальні стилі та стилі тем
+│   ├── entrypoints/               # Точки входу WXT для popup і налаштувань
+│   ├── features/                  # Генерація чисел, мови та теми
+│   ├── pages/                     # Сторінки popup і налаштувань
+│   └── shared/
+│       └── ui/                    # Повторно використовувані компоненти інтерфейсу
+├── wxt.config.ts                  # Конфігурація браузерного розширення
+├── package.json
+└── README.md
 ```
 
-Start the development server:
+## Дозволи та приватність
 
-```bash
-npm run dev
-```
+RogerNum запитує лише дозвіл браузера `storage`. Він використовує локальне сховище розширення для збереження налаштувань: вибраної теми, мови, діапазону чисел і параметрів генерації набору.
 
-Run the TypeScript check:
+Розширенню не потрібен доступ до вмісту вебсайтів. Згенеровані числа та збережені налаштування не надсилаються на віддалений сервер. У маніфесті Firefox також не заявлено дозволів, пов'язаних зі збором даних.
 
-```bash
-npm run compile
-```
+## Безперервна інтеграція
 
-Build the extension:
+GitHub Actions запускає перевірки під час push, pull request або вручну. Процес встановлює залежності, перевіряє типи TypeScript і збирає розширення для Firefox та Chrome.
 
-```bash
-npm run build
-```
+## Ліцензія
 
-If browser-specific scripts are configured in `package.json`, build for Firefox or Chrome with:
+RogerNum розповсюджується за умовами **GNU General Public License v3.0 only (GPL-3.0-only)**.
 
-```bash
-npm run build:firefox
-npm run build:chrome
-```
+Ви можете використовувати, вивчати, змінювати та розповсюджувати проєкт відповідно до умов GPL-3.0. Комерційне використання дозволене за умови дотримання вимог ліцензії під час розповсюдження.
 
-WXT writes build output to `.output/`. Use the appropriate browser-specific build output when packaging the extension for a store.
-
-## Permissions and privacy
-
-RogerNum stores preferences such as the selected theme, language, range, and multiple-number settings in local browser storage. The core number-generation feature does not require reading the contents of websites or using a remote backend.
-
-The `storage` permission is used to save preferences. Keep the extension's published permission declarations and privacy disclosures aligned with the actual release build.
-
-## Contributing
-
-Issues and pull requests are welcome. Please describe the proposed change and include steps to reproduce or verify it where applicable.
-
-## License
-
-RogerNum is free and open-source software distributed under the **GNU General Public License v3.0 (GPL-3.0)**. You may use, study, modify, and redistribute the project under the terms of this license.
-
-When distributing copies or modified versions, comply with the GPL-3.0 requirements, including the applicable source-code and license notices. The license does not prohibit commercial use or selling copies; redistribution must follow its terms.
-
-See [LICENSE](LICENSE) for the complete license text.
+Повний текст ліцензії наведено у файлі [LICENSE](LICENSE).
